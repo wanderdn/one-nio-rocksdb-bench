@@ -17,7 +17,58 @@ public final class Bench {
     static final long GIB = 1L << 30;
     static final long SEED = 0x5eed1234L;
     static volatile long blackhole;
+    static final int MUTATION_RPS=Integer.parseInt(System.getenv().getOrDefault("BENCH_MUTATION_RPS","0"));
+    static final class Mutator implements AutoCloseable {
+        final Nio nio; final Rocks rocks; final long count,seed;
+        final Map<Long,byte[]> latest=new HashMap<>();
+        final Histogram latency=new Histogram(3),lateness=new Histogram(3);
+        final WriteOptions writes;
+        volatile boolean stopping; volatile Throwable failure;
+        Thread thread; long completed,start,stopped;
+        Mutator(Nio n,Rocks r,long count,int phase){nio=n;rocks=r;this.count=count;seed=SEED^0x719b42a9L^phase;writes=r==null?null:new WriteOptions().setDisableWAL(true).setSync(false);}
+        void start(){
+            start=System.nanoTime();
+            thread=new Thread(()->{
+                SplittableRandom random=new SplittableRandom(seed);
+                long period=1_000_000_000L/MUTATION_RPS,due=start;
+                try{
+                    while(!stopping){
+                        long wait=due-System.nanoTime();
+                        if(wait>0){java.util.concurrent.locks.LockSupport.parkNanos(wait);continue;}
+                        long begin=System.nanoTime();lateness.recordValue(Math.max(0,begin-due));
+                        long id=random.nextLong(count);byte[] value=payload(id);
+                        int original=new String(ALPHABET).indexOf((char)value[TOKEN_OFFSET]);
+                        if(original<0)throw new AssertionError("FCM mutation offset");
+                        value[TOKEN_OFFSET]=(byte)ALPHABET[(original+1+(int)(completed%63))%64];
+                        if(nio!=null){if(!nio.map.put(id,value))throw new AssertionError("put failed");}
+                        else rocks.db.put(writes,key(id),value);
+                        latest.put(id,value);completed++;
+                        long end=System.nanoTime();latency.recordValue(end-begin);
+                        due=Math.max(due+period,end);
+                    }
+                }catch(Throwable e){failure=e;}finally{stopped=System.nanoTime();}
+            },"mutation-writer");thread.start();
+        }
+        void stop() throws Exception{
+            stopping=true;
+            if(thread!=null){java.util.concurrent.locks.LockSupport.unpark(thread);thread.join();}
+            if(failure!=null)throw new IllegalStateException("Writer failed",failure);
+        }
+        void verify() throws Exception{
+            if(completed==0)throw new AssertionError("Writer did not execute updates");
+            for(var e:latest.entrySet()){
+                byte[] got=nio!=null?nio.map.get(e.getKey()):rocks.db.get(rocks.reads,key(e.getKey()));
+                if(!Arrays.equals(got,e.getValue()))throw new AssertionError("Last update mismatch: "+e.getKey());
+            }
+        }
+        void report(int phase){
+            double seconds=(stopped-start)/1e9;
+            System.out.printf(Locale.ROOT,"MUTATIONS {\"phase\":%d,\"targetRps\":%d,\"completed\":%d,\"seconds\":%.6f,\"actualRps\":%.3f,\"p50Us\":%.3f,\"p95Us\":%.3f,\"p99Us\":%.3f,\"p999Us\":%.3f,\"maxUs\":%.3f,\"latenessP99Us\":%.3f,\"verifiedKeys\":%d}%n",phase,MUTATION_RPS,completed,seconds,completed/seconds,latency.getValueAtPercentile(50)/1e3,latency.getValueAtPercentile(95)/1e3,latency.getValueAtPercentile(99)/1e3,latency.getValueAtPercentile(99.9)/1e3,latency.getMaxValue()/1e3,lateness.getValueAtPercentile(99)/1e3,latest.size());
+        }
+        public void close() throws Exception{try{stop();}finally{if(writes!=null)writes.close();}}
+    }
     static final char[] ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".toCharArray();
+    static final int TOKEN_OFFSET=new String(payload(1),StandardCharsets.UTF_8).indexOf("\"fcm_token\":\"")+13;
 
     static String token(long id, int device) {
         SplittableRandom r = new SplittableRandom(id * 31 + device + SEED);
@@ -100,7 +151,7 @@ public final class Bench {
             statistics = "1".equals(System.getenv("BENCH_STATS")) ? new Statistics() : null;
             if(statistics!=null)options.setStatistics(statistics);
             if (row) options.setRowCache(rows);
-            if(!create)options.setDisableAutoCompactions(true);
+            if(!create)options.setDisableAutoCompactions(MUTATION_RPS==0);
             db = create || profile.contains("-rw") ? RocksDB.open(options, dir.resolve("rocks").toString()) : RocksDB.openReadOnly(options, dir.resolve("rocks").toString());
             System.out.println("CONFIG profile="+profile+" directReads="+!mmap+" noBlockCache="+noCache+" rowCache="+row+" fillCache="+!noCache);
         }
@@ -177,7 +228,7 @@ public final class Bench {
     }
     static long consume(byte[] value) {
         if(value==null) throw new AssertionError("Missing key");
-        long h=1; for(byte b:value) h=h*31+(b&255); return h;
+        long h=1; for(int i=0;i<value.length;i++) h=h*31+(MUTATION_RPS>0 && i==TOKEN_OFFSET?0:(value[i]&255)); return h;
     }
     static String stat(String file) {
         try{return Files.readString(Path.of("/sys/fs/cgroup/"+file));}catch(Exception e){return "unavailable";}
@@ -225,6 +276,8 @@ public final class Bench {
                 if(r!=null)r.stats(phase==0?"warmup-start":"measure-start");
                 long cpuStart=os.getProcessCpuTime(), gcStart=gcCount(), gcTimeStart=gcMillis();
                 long start=System.nanoTime();
+                try(Mutator mutator=MUTATION_RPS>0?new Mutator(n,r,count,phase):null) {
+                if(mutator!=null)mutator.start();
                 for(int pass=0;pass<rounds;pass++) {
                     long t=System.nanoTime();
                     if(mode.equals("uniform"))trace.renew(count);else trace.shuffle();
@@ -271,6 +324,7 @@ public final class Bench {
                         System.out.printf(Locale.ROOT,"PROGRESS %s phase=%d passes=%d/%d gets=%d seconds=%.3f getsPerSecond=%.1f%n",engine,phase,pass+1,rounds,(long)(pass+1)*size,seconds,(long)(pass+1)*size/seconds);
                     }
                 }
+                if(mutator!=null)mutator.stop();
                 long elapsed=System.nanoTime()-start;
                 long cpuElapsed=os.getProcessCpuTime()-cpuStart;
                 if(phase==1) {
@@ -282,6 +336,8 @@ public final class Bench {
                     snapshot("measure-end");
                     if(r!=null)r.stats("measure-end");
                     if(r!=null) { System.out.println("ROCKS "+r.db.getProperty("rocksdb.stats")); }
+                }
+                if(mutator!=null){mutator.verify();mutator.report(phase);}
                 }
             }
         } finally { if(workers!=null)workers.shutdownNow();if(n!=null)n.close();if(r!=null)r.close(); }
@@ -299,6 +355,17 @@ public final class Bench {
         switch(args[0]) {
             case "prepare" -> prepare(dir, args.length>2?Long.parseLong(args[2]):4*GIB,args.length>3?Integer.parseInt(args[3]):4096);
             case "run" -> run(dir,args[2],args[3],args[4],Integer.parseInt(args[5]),args.length>6?Integer.parseInt(args[6]):2000);
+            case "mutation-selftest" -> {
+                if(MUTATION_RPS!=100)throw new IllegalArgumentException("BENCH_MUTATION_RPS=100 required");
+                Long expected=null;
+                for(String e:List.of("nio","get","multi")){
+                    Path trial=dir.resolve(e);prepare(trial,8L<<20,4096);
+                    run(trial,e,"uniform",e.equals("nio")?"mmap":"row-rw-async",100,10);
+                    if(expected!=null && blackhole!=expected)throw new AssertionError("Canonical checksums differ");
+                    expected=blackhole;
+                }
+                System.out.println("MUTATION SELFTEST OK");
+            }
             case "selftest" -> selftest(dir);
             default -> throw new IllegalArgumentException("prepare DIR [BYTES BLOCKSIZE] | run DIR nio|get|multi hot|uniform row|block|mmap PASSES [WARMUP] | selftest DIR");
         }
