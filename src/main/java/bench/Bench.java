@@ -40,7 +40,7 @@ public final class Bench {
                         int original=new String(ALPHABET).indexOf((char)value[TOKEN_OFFSET]);
                         if(original<0)throw new AssertionError("FCM mutation offset");
                         value[TOKEN_OFFSET]=(byte)ALPHABET[(original+1+(int)(completed%63))%64];
-                        if(nio!=null){if(!nio.map.put(id,value))throw new AssertionError("put failed");}
+                        if(nio!=null){if(nio.map.put(id,value))throw new AssertionError("Expected update of existing key");}
                         else rocks.db.put(writes,key(id),value);
                         latest.put(id,value);completed++;
                         long end=System.nanoTime();latency.recordValue(end-begin);
