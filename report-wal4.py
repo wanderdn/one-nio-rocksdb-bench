@@ -11,6 +11,8 @@ for p in plan:
  assert r['gets']==5000000
  assert r['mutationMetrics']['phase']==1 and r['mutationMetrics']['completed']>0
  assert r['mutationMetrics']['verifiedKeys']>0
+ assert r['nativeTickers'].get('rocksdb.wal.bytes',0)>0, 'No WAL bytes recorded'
+ assert r['nativeTickers'].get('rocksdb.write.wal',0)>=r['mutationMetrics']['completed'], 'WAL writes missing'
  config=json.loads((folder/(p['label']+'.measurement.container.json')).read_text(encoding='utf-8-sig'))[0]
  host=config['HostConfig']
  assert host['Memory']==host['MemorySwap']==p['memoryGiB']*2**30
