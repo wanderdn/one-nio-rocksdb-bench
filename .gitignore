@@ -24,3 +24,7 @@ __pycache__/
 !/results/parallel4/
 !/results/repeated4/
 !/results/mutation4/
+!/results/wal4/
+
+work-*.pid
+work-*.state

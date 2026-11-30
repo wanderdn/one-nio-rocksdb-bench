@@ -18,6 +18,7 @@ public final class Bench {
     static final long SEED = 0x5eed1234L;
     static volatile long blackhole;
     static final int MUTATION_RPS=Integer.parseInt(System.getenv().getOrDefault("BENCH_MUTATION_RPS","0"));
+    static final boolean WAL_ENABLED=Boolean.parseBoolean(System.getenv().getOrDefault("BENCH_WAL_ENABLED","false"));
     static final class Mutator implements AutoCloseable {
         final Nio nio; final Rocks rocks; final long count,seed;
         final Map<Long,byte[]> latest=new HashMap<>();
@@ -25,7 +26,7 @@ public final class Bench {
         final WriteOptions writes;
         volatile boolean stopping; volatile Throwable failure;
         Thread thread; long completed,start,stopped;
-        Mutator(Nio n,Rocks r,long count,int phase){nio=n;rocks=r;this.count=count;seed=SEED^0x719b42a9L^phase;writes=r==null?null:new WriteOptions().setDisableWAL(true).setSync(false);}
+        Mutator(Nio n,Rocks r,long count,int phase){nio=n;rocks=r;this.count=count;seed=SEED^0x719b42a9L^phase;writes=r==null?null:new WriteOptions().setDisableWAL(!WAL_ENABLED).setSync(false);System.out.println("WRITER_CONFIG walEnabled="+(r!=null&&WAL_ENABLED)+" sync=false");}
         void start(){
             start=System.nanoTime();
             thread=new Thread(()->{
