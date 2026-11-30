@@ -1,0 +1,20 @@
+{
+  "HostConfig": {
+    "Memory": 2147483648,
+    "MemorySwap": 2147483648,
+    "CpusetCpus": "2-5"
+  },
+  "Config": {
+    "Image": "one-nio-rocks-bench:wal4",
+    "Env": [
+      "BENCH_GATE=/tmp/bench-go",
+      "BENCH_CACHE_BYTES=1610612736",
+      "BENCH_STATS=1",
+      "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/liburing.so.2",
+      "BENCH_THREADS=4",
+      "BENCH_MULTI_SIZE=32",
+      "BENCH_MUTATION_RPS=100",
+      "BENCH_WAL_ENABLED=true"
+    ]
+  }
+}
