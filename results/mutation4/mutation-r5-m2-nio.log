@@ -1,0 +1,90 @@
+[main] INFO one.nio.mem.OffheapMap - Relocating Bench$ReadOnlyLongMap...
+[main] INFO one.nio.mem.OffheapMap - Bench$ReadOnlyLongMap initialized: capacity = 10590480/21233664, memory = 4767/7286 MB
+CONCURRENCY threads=4 multiKeysPerRequest=32
+[main] INFO one.nio.mem.OffheapMap - Loading serialization schema for Bench$ReadOnlyLongMap...
+[main] INFO one.nio.mem.OffheapMap - Loaded 0 serializers for Bench$ReadOnlyLongMap
+READY_FOR_MEMORY_LIMIT
+STAT warmup-start memory.current=1711316992
+STAT warmup-start memory.stat anon 140578816;file 1514340352;kernel 55730176;kernel_stack 229376;pagetables 10653696;sec_pagetables 0;percpu 10880;sock 0;vmalloc 0;shmem 0;file_mapped 1512718336;file_dirty 12288;file_writeback 0;swapcached 0;anon_thp 0;file_thp 0;shmem_thp 0;inactive_anon 140484608;active_anon 4096;inactive_file 1514237952;active_file 102400;unevictable 0;slab_reclaimable 44440648;slab_unreclaimable 350536;slab 44791184;workingset_refault_anon 0;workingset_refault_file 5127;workingset_activate_anon 0;workingset_activate_file 0;workingset_restore_anon 0;workingset_restore_file 0;workingset_nodereclaim 0;pgscan 897818;pgsteal 897787;pgscan_kswapd 0;pgscan_direct 897818;pgscan_khugepaged 0;pgsteal_kswapd 0;pgsteal_direct 897787;pgsteal_khugepaged 0;pgfault 1695685;pgmajfault 55809;pgrefill 0;pgactivate 25;pgdeactivate 0;pglazyfree 0;pglazyfreed 0;thp_fault_alloc 0;thp_collapse_alloc 0;
+STAT warmup-start memory.events low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;
+STAT warmup-start io.stat 8:64 rbytes=5189627904 wbytes=6025486336 rios=62434 wios=580078 dbytes=0 dios=0;
+STAT warmup-start cpu.stat usage_usec 8171419;user_usec 1426313;system_usec 6745106;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+STAT warmup-start cpu.max max 100000;
+STAT warmup-start cpuset.cpus.effective 2-5;
+PROC warmup-start status Name:	java;Umask:	0022;State:	S (sleeping);Tgid:	1;Ngid:	0;Pid:	1;PPid:	0;TracerPid:	0;Uid:	0	0	0	0;Gid:	0	0	0	0;FDSize:	64;Groups:	0 ;NStgid:	1;NSpid:	1;NSpgid:	1;NSsid:	1;Kthread:	0;VmPeak:	10185840 kB;VmSize:	10173944 kB;VmLck:	       0 kB;VmPin:	       0 kB;VmHWM:	 5111020 kB;VmRSS:	 1635516 kB;RssAnon:	  137148 kB;RssFile:	 1498368 kB;RssShmem:	       0 kB;VmData:	  250144 kB;VmStk:	     132 kB;VmExe:	       4 kB;VmLib:	   24436 kB;VmPTE:	   10420 kB;VmSwap:	       0 kB;HugetlbPages:	       0 kB;CoreDumping:	0;THP_enabled:	1;untag_mask:	0xffffffffffffffff;Threads:	14;SigQ:	0/123313;SigPnd:	0000000000000000;ShdPnd:	0000000000000000;SigBlk:	0000000000000000;SigIgn:	0000000000000000;SigCgt:	2000000101005ccf;CapInh:	0000000000000000;CapPrm:	00000000a80425fb;CapEff:	00000000a80425fb;CapBnd:	00000000a80425fb;CapAmb:	0000000000000000;NoNewPrivs:	0;Seccomp:	2;Seccomp_filters:	1;Speculation_Store_Bypass:	thread vulnerable;SpeculationIndirectBranch:	conditional enabled;Cpus_allowed:	0000003c;Cpus_allowed_list:	2-5;Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001;Mems_allowed_list:	0;voluntary_ctxt_switches:	19;nonvoluntary_ctxt_switches:	0;
+PROC warmup-start io rchar: 4342646;wchar: 218582;syscr: 1117;syscw: 31;read_bytes: 5189627904;write_bytes: 6180691968;cancelled_write_bytes: 0;
+PROC warmup-start schedstat 6816465 5240 19;
+PROGRESS nio phase=0 passes=25/200 gets=125000 seconds=4.334 getsPerSecond=28843.7
+PROGRESS nio phase=0 passes=50/200 gets=250000 seconds=8.534 getsPerSecond=29294.2
+PROGRESS nio phase=0 passes=75/200 gets=375000 seconds=12.778 getsPerSecond=29348.2
+PROGRESS nio phase=0 passes=100/200 gets=500000 seconds=17.000 getsPerSecond=29412.4
+PROGRESS nio phase=0 passes=125/200 gets=625000 seconds=22.577 getsPerSecond=27683.5
+PROGRESS nio phase=0 passes=150/200 gets=750000 seconds=26.842 getsPerSecond=27941.4
+PROGRESS nio phase=0 passes=175/200 gets=875000 seconds=31.010 getsPerSecond=28216.8
+PROGRESS nio phase=0 passes=200/200 gets=1000000 seconds=35.158 getsPerSecond=28442.8
+MUTATIONS {"phase":0,"targetRps":100,"completed":3516,"seconds":35.158438,"actualRps":100.004,"p50Us":166.527,"p95Us":361.727,"p99Us":497.663,"p999Us":1783.807,"maxUs":2232.319,"latenessP99Us":144.383,"verifiedKeys":3515}
+STAT measure-start memory.current=2147446784
+STAT measure-start memory.stat anon 138104832;file 1985617920;kernel 23703552;kernel_stack 278528;pagetables 10706944;sec_pagetables 0;percpu 10880;sock 0;vmalloc 0;shmem 0;file_mapped 1985564672;file_dirty 10006528;file_writeback 0;swapcached 0;anon_thp 0;file_thp 0;shmem_thp 0;inactive_anon 138092544;active_anon 4096;inactive_file 1980014592;active_file 5529600;unevictable 0;slab_reclaimable 12261152;slab_unreclaimable 393336;slab 12654488;workingset_refault_anon 0;workingset_refault_file 913980;workingset_activate_anon 0;workingset_activate_file 534;workingset_restore_anon 0;workingset_restore_file 0;workingset_nodereclaim 0;pgscan 1692570;pgsteal 1691582;pgscan_kswapd 0;pgscan_direct 1692570;pgscan_khugepaged 0;pgsteal_kswapd 0;pgsteal_direct 1691582;pgsteal_khugepaged 0;pgfault 2612377;pgmajfault 964662;pgrefill 0;pgactivate 982;pgdeactivate 0;pglazyfree 0;pglazyfreed 0;thp_fault_alloc 0;thp_collapse_alloc 0;
+STAT measure-start memory.events low 0;high 0;max 23972;oom 0;oom_kill 0;oom_group_kill 0;
+STAT measure-start io.stat 8:64 rbytes=8912289792 wbytes=6031257600 rios=971287 wios=581357 dbytes=0 dios=0;
+STAT measure-start cpu.stat usage_usec 35895083;user_usec 4511005;system_usec 31384078;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+STAT measure-start cpu.max max 100000;
+STAT measure-start cpuset.cpus.effective 2-5;
+PROC measure-start status Name:	java;Umask:	0022;State:	S (sleeping);Tgid:	1;Ngid:	0;Pid:	1;PPid:	0;TracerPid:	0;Uid:	0	0	0	0;Gid:	0	0	0	0;FDSize:	64;Groups:	0 ;NStgid:	1;NSpid:	1;NSpgid:	1;NSsid:	1;Kthread:	0;VmPeak:	10572280 kB;VmSize:	10506744 kB;VmLck:	       0 kB;VmPin:	       0 kB;VmHWM:	 5111020 kB;VmRSS:	 2094772 kB;RssAnon:	  134580 kB;RssFile:	 1960192 kB;RssShmem:	       0 kB;VmData:	  256236 kB;VmStk:	     132 kB;VmExe:	       4 kB;VmLib:	   24436 kB;VmPTE:	   10472 kB;VmSwap:	       0 kB;HugetlbPages:	       0 kB;CoreDumping:	0;THP_enabled:	1;untag_mask:	0xffffffffffffffff;Threads:	17;SigQ:	0/123313;SigPnd:	0000000000000000;ShdPnd:	0000000000000000;SigBlk:	0000000000000000;SigIgn:	0000000000000000;SigCgt:	2000000101005ccf;CapInh:	0000000000000000;CapPrm:	00000000a80425fb;CapEff:	00000000a80425fb;CapBnd:	00000000a80425fb;CapAmb:	0000000000000000;NoNewPrivs:	0;Seccomp:	2;Seccomp_filters:	1;Speculation_Store_Bypass:	thread vulnerable;SpeculationIndirectBranch:	conditional enabled;Cpus_allowed:	0000003c;Cpus_allowed_list:	2-5;Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001;Mems_allowed_list:	0;voluntary_ctxt_switches:	19;nonvoluntary_ctxt_switches:	0;
+PROC measure-start io rchar: 4427014;wchar: 222519;syscr: 1199;syscw: 187;read_bytes: 8912289792;write_bytes: 6196457472;cancelled_write_bytes: 0;
+PROC measure-start schedstat 6816465 5240 19;
+PROGRESS nio phase=1 passes=25/1000 gets=125000 seconds=5.146 getsPerSecond=24288.7
+PROGRESS nio phase=1 passes=50/1000 gets=250000 seconds=9.792 getsPerSecond=25531.0
+PROGRESS nio phase=1 passes=75/1000 gets=375000 seconds=14.061 getsPerSecond=26669.8
+PROGRESS nio phase=1 passes=100/1000 gets=500000 seconds=18.289 getsPerSecond=27339.6
+PROGRESS nio phase=1 passes=125/1000 gets=625000 seconds=22.934 getsPerSecond=27252.7
+PROGRESS nio phase=1 passes=150/1000 gets=750000 seconds=27.906 getsPerSecond=26875.9
+PROGRESS nio phase=1 passes=175/1000 gets=875000 seconds=32.293 getsPerSecond=27096.0
+PROGRESS nio phase=1 passes=200/1000 gets=1000000 seconds=36.535 getsPerSecond=27371.2
+PROGRESS nio phase=1 passes=225/1000 gets=1125000 seconds=40.924 getsPerSecond=27490.3
+PROGRESS nio phase=1 passes=250/1000 gets=1250000 seconds=45.808 getsPerSecond=27288.1
+PROGRESS nio phase=1 passes=275/1000 gets=1375000 seconds=50.407 getsPerSecond=27277.8
+PROGRESS nio phase=1 passes=300/1000 gets=1500000 seconds=54.673 getsPerSecond=27436.0
+PROGRESS nio phase=1 passes=325/1000 gets=1625000 seconds=59.006 getsPerSecond=27539.4
+PROGRESS nio phase=1 passes=350/1000 gets=1750000 seconds=63.618 getsPerSecond=27507.8
+PROGRESS nio phase=1 passes=375/1000 gets=1875000 seconds=68.332 getsPerSecond=27439.5
+PROGRESS nio phase=1 passes=400/1000 gets=2000000 seconds=72.697 getsPerSecond=27511.3
+PROGRESS nio phase=1 passes=425/1000 gets=2125000 seconds=77.061 getsPerSecond=27575.7
+PROGRESS nio phase=1 passes=450/1000 gets=2250000 seconds=81.473 getsPerSecond=27616.4
+PROGRESS nio phase=1 passes=475/1000 gets=2375000 seconds=86.096 getsPerSecond=27585.5
+PROGRESS nio phase=1 passes=500/1000 gets=2500000 seconds=90.542 getsPerSecond=27611.5
+PROGRESS nio phase=1 passes=525/1000 gets=2625000 seconds=94.928 getsPerSecond=27652.7
+PROGRESS nio phase=1 passes=550/1000 gets=2750000 seconds=99.327 getsPerSecond=27686.3
+PROGRESS nio phase=1 passes=575/1000 gets=2875000 seconds=103.865 getsPerSecond=27680.1
+PROGRESS nio phase=1 passes=600/1000 gets=3000000 seconds=108.379 getsPerSecond=27680.8
+PROGRESS nio phase=1 passes=625/1000 gets=3125000 seconds=112.746 getsPerSecond=27717.2
+PROGRESS nio phase=1 passes=650/1000 gets=3250000 seconds=117.158 getsPerSecond=27740.4
+PROGRESS nio phase=1 passes=675/1000 gets=3375000 seconds=121.635 getsPerSecond=27746.9
+PROGRESS nio phase=1 passes=700/1000 gets=3500000 seconds=126.106 getsPerSecond=27754.5
+PROGRESS nio phase=1 passes=725/1000 gets=3625000 seconds=130.492 getsPerSecond=27779.5
+PROGRESS nio phase=1 passes=750/1000 gets=3750000 seconds=134.970 getsPerSecond=27783.9
+PROGRESS nio phase=1 passes=775/1000 gets=3875000 seconds=139.428 getsPerSecond=27792.2
+PROGRESS nio phase=1 passes=800/1000 gets=4000000 seconds=143.872 getsPerSecond=27802.5
+PROGRESS nio phase=1 passes=825/1000 gets=4125000 seconds=148.339 getsPerSecond=27807.9
+PROGRESS nio phase=1 passes=850/1000 gets=4250000 seconds=152.775 getsPerSecond=27818.7
+PROGRESS nio phase=1 passes=875/1000 gets=4375000 seconds=157.251 getsPerSecond=27821.8
+PROGRESS nio phase=1 passes=900/1000 gets=4500000 seconds=161.677 getsPerSecond=27833.4
+PROGRESS nio phase=1 passes=925/1000 gets=4625000 seconds=166.200 getsPerSecond=27828.0
+PROGRESS nio phase=1 passes=950/1000 gets=4750000 seconds=170.614 getsPerSecond=27840.7
+PROGRESS nio phase=1 passes=975/1000 gets=4875000 seconds=175.020 getsPerSecond=27854.0
+PROGRESS nio phase=1 passes=1000/1000 gets=5000000 seconds=179.491 getsPerSecond=27856.5
+REQUEST_METRICS threads=4 maxKeysPerRequest=1 samples=312500 p50Us=148.351 p95Us=322.559 p99Us=464.639 p999Us=636.415 maxUs=4464.639
+RESULT {"engine":"nio","mode":"uniform","profile":"mmap","passes":1000,"keysPerPass":5000,"gets":5000000,"seconds":179.491388,"getsPerSecond":27856.490,"nsPerGet":35898.278,"batchP50Ms":177.733631,"batchP95Ms":198.705151,"batchP99Ms":212.205567,"checksum":-3484816616743306657}
+METRICS {"cpuSeconds":141.460000,"cpuPctOneCore":78.812,"cpuNsPerGet":28292.000,"gcCount":64,"gcMillis":52,"batchP90Ms":191.627263,"batchP999Ms":224.657407,"batchMinMs":157.286400,"batchMaxMs":225.705983,"batchMeanMs":179.477021,"batchStdDevMs":9.377219,"getSamples":312500,"getP50Ns":148351,"getP90Ns":301823,"getP95Ns":322559,"getP99Ns":464639,"getP999Ns":636415,"getMaxNs":4464639}
+STAT measure-end memory.current=2147414016
+STAT measure-end memory.stat anon 148226048;file 1975312384;kernel 23711744;kernel_stack 278528;pagetables 10723328;sec_pagetables 0;percpu 10880;sock 0;vmalloc 0;shmem 0;file_mapped 1972862976;file_dirty 9408512;file_writeback 0;swapcached 0;anon_thp 0;file_thp 0;shmem_thp 0;inactive_anon 148176896;active_anon 4096;inactive_file 1839464448;active_file 135806976;unevictable 0;slab_reclaimable 12239712;slab_unreclaimable 407992;slab 12647704;workingset_refault_anon 0;workingset_refault_file 4801820;workingset_activate_anon 0;workingset_activate_file 202997;workingset_restore_anon 0;workingset_restore_file 37683;workingset_nodereclaim 0;pgscan 6283578;pgsteal 6272792;pgscan_kswapd 0;pgscan_direct 6283578;pgscan_khugepaged 0;pgsteal_kswapd 0;pgsteal_direct 6272792;pgsteal_khugepaged 0;pgfault 7214287;pgmajfault 5543357;pgrefill 171395;pgactivate 10780;pgdeactivate 171470;pglazyfree 0;pglazyfreed 0;thp_fault_alloc 0;thp_collapse_alloc 0;
+STAT measure-end memory.events low 0;high 0;max 158846;oom 0;oom_kill 0;oom_group_kill 0;
+[main] INFO one.nio.mem.OffheapMap - Bench$ReadOnlyLongMap gracefully closed
+STAT measure-end io.stat 8:64 rbytes=27666620416 wbytes=6112796672 rios=5549978 wios=599394 dbytes=0 dios=0;
+STAT measure-end cpu.stat usage_usec 177380091;user_usec 17693507;system_usec 159686584;nr_periods 0;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+STAT measure-end cpu.max max 100000;
+STAT measure-end cpuset.cpus.effective 2-5;
+PROC measure-end status Name:	java;Umask:	0022;State:	S (sleeping);Tgid:	1;Ngid:	0;Pid:	1;PPid:	0;TracerPid:	0;Uid:	0	0	0	0;Gid:	0	0	0	0;FDSize:	64;Groups:	0 ;NStgid:	1;NSpid:	1;NSpgid:	1;NSsid:	1;Kthread:	0;VmPeak:	10572280 kB;VmSize:	10506744 kB;VmLck:	       0 kB;VmPin:	       0 kB;VmHWM:	 5111020 kB;VmRSS:	 2092724 kB;RssAnon:	  144564 kB;RssFile:	 1948160 kB;RssShmem:	       0 kB;VmData:	  256364 kB;VmStk:	     132 kB;VmExe:	       4 kB;VmLib:	   24436 kB;VmPTE:	   10488 kB;VmSwap:	       0 kB;HugetlbPages:	       0 kB;CoreDumping:	0;THP_enabled:	1;untag_mask:	0xffffffffffffffff;Threads:	17;SigQ:	0/123313;SigPnd:	0000000000000000;ShdPnd:	0000000000000000;SigBlk:	0000000000000000;SigIgn:	0000000000000000;SigCgt:	2000000101005ccf;CapInh:	0000000000000000;CapPrm:	00000000a80425fb;CapEff:	00000000a80425fb;CapBnd:	00000000a80425fb;CapAmb:	0000000000000000;NoNewPrivs:	0;Seccomp:	2;Seccomp_filters:	1;Speculation_Store_Bypass:	thread vulnerable;SpeculationIndirectBranch:	conditional enabled;Cpus_allowed:	0000003c;Cpus_allowed_list:	2-5;Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001;Mems_allowed_list:	0;voluntary_ctxt_switches:	19;nonvoluntary_ctxt_switches:	0;
+PROC measure-end io rchar: 4436220;wchar: 229856;syscr: 1243;syscw: 880;read_bytes: 27666620416;write_bytes: 6277398528;cancelled_write_bytes: 0;
+PROC measure-end schedstat 6816465 5240 19;
+MUTATIONS {"phase":1,"targetRps":100,"completed":17950,"seconds":179.491323,"actualRps":100.005,"p50Us":166.015,"p95Us":368.383,"p99Us":511.743,"p999Us":1170.431,"maxUs":5050.367,"latenessP99Us":142.975,"verifiedKeys":17936}

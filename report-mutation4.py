@@ -23,6 +23,8 @@ for p in plan:
  (folder/(p['label']+'.resources.json')).write_text(json.dumps(safe,indent=2)+'\n')
  r.update({k:p[k] for k in ('round','memoryGiB','api')})
 assert len({r['checksum'] for r in rows})==1, 'Canonical checksums differ'
+previous=(root/'MUTATION4.md').read_text(encoding='utf-8-sig')
+interpretation='\n## Интерпретация\n'+previous.split('\n## Интерпретация\n',1)[1] if '\n## Интерпретация\n' in previous else ''
 report=(root/'MUTATION4.md').read_text(encoding='utf-8-sig').split('## Результаты')[0].rstrip()+'\n'
 report=report.replace('Статус: исходники, запуск и отчёт подготовлены.', 'Статус: все 40 замеров завершены и проверены. Первоначальная подготовка: исходники, запуск и отчёт подготовлены.')
 report+='\n## Результаты\n\nCPU 100% означает одно занятое ядро; максимум четырёх CPU — 400%. CV — выборочное стандартное отклонение GET/с, делённое на среднее. Перцентили ниже — медианы перцентилей отдельных прогонов, не перцентили объединённой выборки.\n\n'
@@ -60,6 +62,7 @@ for (api,mem),g in groups.items():
 for r in rows:
  if r['mutationMetrics']['actualRps']<95: report+=f"\nНагрузка ниже цели: {r['label']}, {r['mutationMetrics']['actualRps']:.2f} updates/s.\n"
 report+='\n## Воспроизведение\n\n```powershell\n./run-mutation4.ps1 -Resume\npython analyze.py --suite mutation4\npython report-mutation4.py\n```\n\nСтенд и ограничения интерпретации прежние: WSL2/NVMe, гостевой Direct I/O не исключает кеш хоста/накопителя; seccomp=unconfined только для стенда. Обычный RocksDB Get не использует io_uring.\n'
+report+=interpretation
 (root/'MUTATION4.md').write_text(report)
 (folder/'summary.json').write_text(json.dumps(rows,indent=2)+'\n')
 print(report)
